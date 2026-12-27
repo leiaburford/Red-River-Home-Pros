@@ -126,6 +126,185 @@ const TRADE_COPY: Record<
     season:
       "Spring hail and summer heat aging drive most replacements; algae streaks are cosmetic until they hold moisture.",
   },
+  "water-damage-restoration": {
+    work: "emergency water extraction, flood and storm cleanup, mold remediation, and burst-pipe drying",
+    warning:
+      "Humidity can keep wet drywall and flooring from drying on their own; waiting after a leak or storm usually spreads mold and raises the rebuild cost.",
+    season:
+      "Spring storms and summer humidity drive most water calls; winter freeze bursts add indoor flooding when pipes thaw.",
+  },
+  "tree-removal": {
+    work: "hazardous tree removal, storm debris cleanup, stump grinding, and trimming",
+    warning:
+      "A leaning pine or oak over a roof, driveway, or power drop should be treated as urgent after wind, even if the trunk still looks upright from the street.",
+    season:
+      "Spring and summer storms drop limbs across the valley; winter ice is rarer but can split weaker hardwoods.",
+  },
+  "pest-control": {
+    work: "termite treatment and WDI certificates, mosquito, ant, and roach control, and year-round barrier plans",
+    warning:
+      "Warm, humid months keep subterranean termites and mosquitoes active longer here than in drier climates, so a one-time spray rarely holds.",
+    season:
+      "Swarm season and summer mosquito pressure peak from spring through early fall; WDI inspections also cluster around home sales year-round.",
+  },
+  "fencing-concrete": {
+    work: "wood, vinyl, and chain-link privacy fences, driveways, patios, slabs, and drainage grading",
+    warning:
+      "Expansive clay can heave posts, crack slabs, and pond water against a fence line if drainage and base prep are skipped.",
+    season:
+      "Dry late-summer windows help concrete cure; spring rain and clay movement show which older slabs and posts have already shifted.",
+  },
+};
+
+const TRADE_CITY_NOTES: Partial<Record<TradeSlug, Record<CitySlug, { site: string; conditions: string }>>> = {
+  "water-damage-restoration": {
+    shreveport: {
+      site: "Shreveport water losses often start in older Highland and South Highlands houses with hidden floor cavities, or in slab homes toward 71115 and 71118 where a supply-line leak soaks carpet before anyone sees a stain.",
+      conditions:
+        "West-bank humidity keeps wet pad and drywall from drying on their own. After a storm or burst pipe, extraction and dehumidification matter more than opening windows.",
+    },
+    "bossier-city": {
+      site: "Bossier City restoration calls often come from slab homes in 71111 and 71112, where a roof leak or appliance failure can spread under baseboards across an entire wing.",
+      conditions:
+        "East-bank storms can drive rain indoors even when the roof is only partly opened. Indoor humidity still slows drying after the rain stops.",
+    },
+    benton: {
+      site: "Benton homes on 71006 lots frequently have crawlspaces, long drives, and lake-adjacent moisture. A leak can wet floor insulation from below before the living space looks flooded.",
+      conditions:
+        "Pine shade and lake air keep crawlspaces damp. Restoration here often includes crawlspace drying, not only the rooms upstairs.",
+    },
+    haughton: {
+      site: "Haughton ranch homes in 71037 usually sit on slabs. A burst pipe or storm leak can wet pad across connected rooms that share one return-air path.",
+      conditions:
+        "Open lots do not reduce indoor humidity. Moisture readings after extraction are the reliable way to know the house is dry.",
+    },
+    greenwood: {
+      site: "Greenwood water jobs in 71033 may sit outside Shreveport city services. Some houses have wells, longer drain runs, or outbuildings that also took storm water.",
+      conditions:
+        "West Caddo storms can drive rain through roofs and windows. Say if the water started during wind-driven rain rather than a plumbing leak.",
+    },
+    keithville: {
+      site: "Keithville restoration in 71047 often involves acreage homes, well houses, and crawlspaces. A well-line break or septic backup is a different cleanup from a city-water slab leak.",
+      conditions:
+        "Rural humidity and drainage ditches can keep crawlspaces wet for days after heavy rain. Include odor or standing water under the house.",
+    },
+    stonewall: {
+      site: "Stonewall restoration covers 71078 houses, manufactured homes, and rural DeSoto lots. Freeze-thaw bursts in well houses and utility rooms are a recurring winter source of indoor water.",
+      conditions:
+        "Nights south of Shreveport can run colder, then humid again by afternoon. Drying equipment has to handle both the freeze event and the moisture that follows.",
+    },
+  },
+  "tree-removal": {
+    shreveport: {
+      site: "Shreveport tree work often happens on tighter city lots in Highland, Broadmoor, and midtown, where mature oaks sit close to roofs, fences, and service drops.",
+      conditions:
+        "Storm wind can hang limbs over streets and porches. Access is usually the constraint, not the size of the yard.",
+    },
+    "bossier-city": {
+      site: "Bossier City removals in 71111 and 71112 often involve younger pines and ornamental trees on subdivision lots, plus storm debris along fences and driveways.",
+      conditions:
+        "Straight-line wind on more open east-bank streets can drop a whole tree even when the canopy is not old-growth.",
+    },
+    benton: {
+      site: "Benton lots around 71006 commonly have larger pines and hardwoods near houses, shops, and lake-side yards. Hazardous leaners are a frequent request.",
+      conditions:
+        "Soft ground after rain can limit equipment access on larger parish lots. Mention gates and drive width.",
+    },
+    haughton: {
+      site: "Haughton tree calls in 71037 often involve fence-line pines and open yards where a fallen tree can block the only driveway or land on a ranch roof.",
+      conditions:
+        "I-20 corridor storms can drop limbs with little warning. Hung wood over a roof should be treated as urgent.",
+    },
+    greenwood: {
+      site: "Greenwood tree work in 71033 mixes town lots with rural edges. West-side storms can uproot trees that then rest on houses or outbuildings.",
+      conditions:
+        "Check the windward side of the property after a front. Stumps near septic fields or wells need extra care.",
+    },
+    keithville: {
+      site: "Keithville removals in 71047 often happen on acreage with timber edges, shops, and long drives. Equipment access and gate width change the job.",
+      conditions:
+        "Storm debris can come from a single yard tree or from a woods edge. Say which, and whether livestock or outbuildings are nearby.",
+    },
+    stonewall: {
+      site: "Stonewall tree work in 71078 covers pasture and timber lots in DeSoto Parish, including trees over manufactured homes, fences, and rural drives.",
+      conditions:
+        "Open lots can take stronger gusts than sheltered city streets. After wind, look for hung limbs before walking the yard.",
+    },
+  },
+  "pest-control": {
+    shreveport: {
+      site: "Shreveport pest and termite work covers older wood-framed houses and later slab homes. Mud tubes, swarmers, and moisture at bath traps are common inspection findings.",
+      conditions:
+        "Long humid seasons keep subterranean termites and mosquitoes active. A WDI certificate and a treatment plan are related but not the same visit.",
+    },
+    "bossier-city": {
+      site: "Bossier City slab homes in 71111 and 71112 can hide termite entry at expansion joints, patios, and wood that touches soil. Ants and roaches often follow the same moisture paths.",
+      conditions:
+        "Summer mosquito pressure rises around drainage and shaded yards. Many households want a year-round barrier rather than a single spray.",
+    },
+    benton: {
+      site: "Benton inspections in 71006 often include crawlspaces, piers, and sills. Raised homes need a different termite look than slab houses.",
+      conditions:
+        "Lake moisture and damp crawlspaces favor termites, mosquitoes, and roaches. Mention crawlspace humidity on the request.",
+    },
+    haughton: {
+      site: "Haughton pest calls in 71037 often start with ants, mosquitoes, or a termite inspection before a sale. Wood fences and sheds that touch soil are common entry points.",
+      conditions:
+        "Warm months keep pressure high. Say whether you need treatment, a WDI certificate, or a recurring barrier plan.",
+    },
+    greenwood: {
+      site: "Greenwood pest work in 71033 may include the main house plus shops or sheds. Crawlspaces and wood piles change the inspection.",
+      conditions:
+        "West Caddo humidity and rural edges can increase mosquito and termite pressure compared with a compact city lot.",
+    },
+    keithville: {
+      site: "Keithville properties in 71047 often have barns, wood piles, and ditch moisture. Termites, mosquitoes, and rodents can show up in outbuildings first.",
+      conditions:
+        "Acreage changes baiting and barrier plans. Include outbuildings and whether the house is on a slab or piers.",
+    },
+    stonewall: {
+      site: "Stonewall pest and termite work in 71078 covers DeSoto Parish houses, manufactured homes, and outbuildings on pasture lots.",
+      conditions:
+        "Wood-to-soil contact and skirting around manufactured homes are common inspection points. Say if a WDI certificate is needed for a sale.",
+    },
+  },
+  "fencing-concrete": {
+    shreveport: {
+      site: "Shreveport fence and concrete jobs range from privacy fences on older city lots to driveway and patio replacements in southern ZIPs. Clay movement and drainage show up as cracked slabs and leaning posts.",
+      conditions:
+        "Confirm whether the address is inside Shreveport city limits or unincorporated Caddo before posts or forms go in.",
+    },
+    "bossier-city": {
+      site: "Bossier City yards in 71111 and 71112 commonly use wood or vinyl privacy fences. Driveways and patios on flat east-bank lots can pond water after heavy rain.",
+      conditions:
+        "Storm wind can rack older wood fences. Say if the job is a repair, a replacement, or new concrete.",
+    },
+    benton: {
+      site: "Benton fence runs on 71006 lots are often longer, with extra gates and posts set in clay that stays wet near drainage swales.",
+      conditions:
+        "Bossier Parish rules generally apply. Mention drainage, setbacks, and whether equipment can reach the back of the lot.",
+    },
+    haughton: {
+      site: "Haughton requests in 71037 often combine privacy fencing with driveway or patio concrete. Open lots need grading so water does not sit along the fence line.",
+      conditions:
+        "Clay heave and poor drainage crack older drives. Note settlement and ponding on the form.",
+    },
+    greenwood: {
+      site: "Greenwood fencing and concrete in 71033 generally follows Caddo Parish rules. Driveways and patios on clay soil need base prep and a drainage plan.",
+      conditions:
+        "West Caddo rain can expose low spots quickly. Include whether the pour is a driveway, patio, or building slab.",
+    },
+    keithville: {
+      site: "Keithville lots in 71047 may need a privacy fence near the house and a longer rural fence or gate farther out. Shop slabs and drives see truck and equipment traffic.",
+      conditions:
+        "Ditches and clay soil can send water toward a slab. Grading belongs in the same request as the pour or fence.",
+    },
+    stonewall: {
+      site: "Stonewall fencing and concrete in 71078 is DeSoto Parish work, often on rural lots with longer drives, gates, and pasture edges.",
+      conditions:
+        "Say how a driveway or slab will be used. Truck traffic and drainage change the base and thickness.",
+    },
+  },
 };
 
 function uniqueFaqs(trade: TradeSlug, city: CitySlug): Faq[] {
@@ -724,6 +903,478 @@ function uniqueFaqs(trade: TradeSlug, city: CitySlug): Faq[] {
           "Yes. Say if the structure is a manufactured home so the matched roofer understands the covering and fastening.",
       },
     ],
+    "water-damage-restoration:shreveport": [
+      {
+        question: "Why do Shreveport water losses turn into mold jobs?",
+        answer:
+          "River humidity keeps wet drywall, carpet pad, and cabinets from drying on their own. After a slab leak or storm intrusion in 71104 or 71105, extraction and drying should start before materials stay damp overnight.",
+      },
+      {
+        question: "Are older Shreveport houses harder to dry?",
+        answer:
+          "Yes. Highland and South Highlands pier-and-beam homes can hide wet insulation under floors. Say if the house is raised or on a slab so the drying plan matches the structure.",
+      },
+      {
+        question: "Which Shreveport ZIPs does restoration cover?",
+        answer: "This page covers Shreveport restoration requests in Caddo Parish, including the listed city ZIPs.",
+      },
+    ],
+    "water-damage-restoration:bossier-city": [
+      {
+        question: "What water damage is common in Bossier City slab homes?",
+        answer:
+          "Many 71111 and 71112 houses are slab-on-grade. A supply-line leak or storm-driven roof leak can soak carpet and baseboards quickly because water has nowhere to drain under the floor.",
+      },
+      {
+        question: "Should storm water in a Bossier City house be marked Emergency?",
+        answer:
+          "Yes if water is still entering, a ceiling is sagging, or outlets are wet. Extraction and dry-out come before cosmetic repairs.",
+      },
+      {
+        question: "Does east-bank humidity slow drying?",
+        answer:
+          "Yes. Open lots do not remove indoor humidity. Restoration crews still need dehumidifiers after extraction.",
+      },
+    ],
+    "water-damage-restoration:benton": [
+      {
+        question: "Do Benton crawlspaces change water restoration?",
+        answer:
+          "Yes. 71006 homes near lake moisture often have damp crawlspaces. A leak can wet floor insulation from below, so the request should mention crawlspace odor or standing water.",
+      },
+      {
+        question: "Is Benton restoration Bossier Parish work?",
+        answer:
+          "Yes. Benton is the Bossier Parish seat. Name Benton and ZIP 71006 rather than a generic Shreveport water-damage request.",
+      },
+      {
+        question: "Can a burst pipe wait until morning in Benton?",
+        answer:
+          "No if water is spreading. Shut the main if you can do so safely, then submit an Emergency restoration request.",
+      },
+    ],
+    "water-damage-restoration:haughton": [
+      {
+        question: "What should a Haughton water-damage request include?",
+        answer:
+          "Name Haughton, ZIP 71037, the water source if known, and which rooms are wet. Ranch homes here often have one HVAC system trying to dry a whole slab.",
+      },
+      {
+        question: "Can summer humidity hide a Haughton leak?",
+        answer:
+          "A musty closet or cupped floor after a storm can mean water is still in the pad. Ask for moisture readings, not only visible drying.",
+      },
+      {
+        question: "Is mold remediation part of Haughton restoration?",
+        answer:
+          "It should be if growth or odor is present. Include that in the project details so the matched crew scopes drying and mold together.",
+      },
+    ],
+    "water-damage-restoration:greenwood": [
+      {
+        question: "Are Greenwood water losses different from Shreveport city jobs?",
+        answer:
+          "Often yes. 71033 addresses may sit outside Shreveport city services, and some homes have wells or longer drain runs that change how a flood is cleaned.",
+      },
+      {
+        question: "Do west Caddo storms cause indoor water damage?",
+        answer:
+          "Yes. Wind-driven rain can enter around windows, roofs, and doors. Say if the water started during a storm.",
+      },
+      {
+        question: "Is Greenwood restoration Caddo Parish?",
+        answer:
+          "Yes. Greenwood is Caddo Parish and is routed separately from a Shreveport-only restoration slot.",
+      },
+    ],
+    "water-damage-restoration:keithville": [
+      {
+        question: "How do wells and septic systems affect Keithville restoration?",
+        answer:
+          "A 71047 well house leak or septic backup is a different cleanup from a city-water slab leak. Name the source so the crew brings the right drying and sanitation plan.",
+      },
+      {
+        question: "Can rural humidity keep a Keithville crawlspace wet?",
+        answer:
+          "Yes. After heavy rain, crawlspaces can stay damp for days. Include crawlspace water or odor in the request.",
+      },
+      {
+        question: "Is Keithville restoration Caddo Parish?",
+        answer:
+          "Yes. Keithville is Caddo Parish. A parish-wide Caddo restoration slot can cover it when routing falls through from the city slot.",
+      },
+    ],
+    "water-damage-restoration:stonewall": [
+      {
+        question: "Is Stonewall restoration DeSoto Parish work?",
+        answer:
+          "Yes. Stonewall, ZIP 71078, is DeSoto Parish. Do not list it as Shreveport if the property is in Stonewall.",
+      },
+      {
+        question: "Do freeze bursts flood Stonewall homes?",
+        answer:
+          "They can. Exposed well-house and utility-room lines south of Shreveport can split, then flood a slab or manufactured-home floor when they thaw.",
+      },
+      {
+        question: "What details help a Stonewall mold request?",
+        answer:
+          "Say whether the structure is a site-built house or manufactured home, where you see growth, and whether water is still present.",
+      },
+    ],
+    "tree-removal:shreveport": [
+      {
+        question: "When is a Shreveport tree an emergency?",
+        answer:
+          "If a limb is on the roof, blocking the drive, or hanging on a service drop in Highland, Broadmoor, or similar neighborhoods, request Emergency tree help and keep people clear.",
+      },
+      {
+        question: "Do older Shreveport lots have tighter tree access?",
+        answer:
+          "Yes. Mature oaks on smaller city lots can sit close to houses and fences. Mention nearby structures so the crew plans the removal.",
+      },
+      {
+        question: "Which Shreveport ZIPs does tree work cover?",
+        answer: "Shreveport tree removal and storm cleanup cover the Caddo Parish city ZIPs listed on this page.",
+      },
+    ],
+    "tree-removal:bossier-city": [
+      {
+        question: "Do Bossier City storms drop trees on newer lots?",
+        answer:
+          "Yes. 71111 and 71112 subdivisions can lose younger pines and Bradford-style trees in straight-line wind, even with less mature canopy than older Shreveport streets.",
+      },
+      {
+        question: "Should stump grinding be on the same Bossier City request?",
+        answer:
+          "Yes if you want the stump gone after removal. Say whether the stump is in a lawn, near a driveway, or against a fence.",
+      },
+      {
+        question: "Is debris haul-off part of Bossier City storm cleanup?",
+        answer:
+          "It can be. Describe whether limbs are still hanging, already down, or piled at the curb.",
+      },
+    ],
+    "tree-removal:benton": [
+      {
+        question: "Are Benton trees often larger hardwoods?",
+        answer:
+          "Many 71006 lots have mature pines and hardwoods near houses, shops, and lake-adjacent yards. Hazardous leaners should be named in the request.",
+      },
+      {
+        question: "Is Benton tree work Bossier Parish?",
+        answer:
+          "Yes. Benton tree removal is Bossier Parish work. Include ZIP 71006 and whether equipment can reach the tree from the drive.",
+      },
+      {
+        question: "Can storm debris wait in Benton?",
+        answer:
+          "Hanging limbs over a roof or drive should not wait. Ground debris can be a Within 1 Week or Planning request.",
+      },
+    ],
+    "tree-removal:haughton": [
+      {
+        question: "What tree problems show up in Haughton?",
+        answer:
+          "71037 lots often have pines along fence lines and open yards. Wind can drop a whole tree onto a ranch roof or across the only driveway.",
+      },
+      {
+        question: "Should I mention power lines on a Haughton tree form?",
+        answer:
+          "Yes. If a limb is on a line, keep clear and say so. Utility-line contact changes how the job is handled.",
+      },
+      {
+        question: "Does Haughton tree cleanup include nearby 71037 roads?",
+        answer:
+          "Yes. Use Haughton and ZIP 71037 even if the mailbox name is a nearby east Bossier road.",
+      },
+    ],
+    "tree-removal:greenwood": [
+      {
+        question: "Do west Caddo storms hit Greenwood trees hard?",
+        answer:
+          "Yes. Storms arriving from the west can uproot or split trees on 71033 lots. Check the windward side of the house first.",
+      },
+      {
+        question: "Is Greenwood tree removal separate from Shreveport?",
+        answer:
+          "Yes. Greenwood is Caddo Parish but a different city slot from Shreveport.",
+      },
+      {
+        question: "Can I request stump grinding in Greenwood?",
+        answer:
+          "Yes. Include stump count and whether the yard is fenced or has limited equipment access.",
+      },
+    ],
+    "tree-removal:keithville": [
+      {
+        question: "Are Keithville tree jobs harder to access?",
+        answer:
+          "Rural 71047 lots can have long drives, timber edges, and trees near shops or barns. Mention gates, soft ground, and outbuildings.",
+      },
+      {
+        question: "Should storm debris from woods edges be included?",
+        answer:
+          "Yes. Say if limbs came from a neighbor line, a pasture edge, or a single yard tree.",
+      },
+      {
+        question: "Is Keithville tree work Caddo Parish?",
+        answer:
+          "Yes. A Caddo Parish tree slot can cover Keithville according to exclusive-slot occupancy.",
+      },
+    ],
+    "tree-removal:stonewall": [
+      {
+        question: "Is Stonewall tree removal DeSoto Parish work?",
+        answer:
+          "Yes. Stonewall, ZIP 71078, is DeSoto Parish. Name Stonewall rather than Shreveport.",
+      },
+      {
+        question: "Do open Stonewall lots lose trees in wind?",
+        answer:
+          "Pasture and timber edges can drop pines onto houses, fences, and drives. After a front, look for hung limbs before walking under the canopy.",
+      },
+      {
+        question: "Can manufactured-home lots request tree cleanup?",
+        answer:
+          "Yes. Say if a tree or limb is on a manufactured home so the crew understands clearance and roof risk.",
+      },
+    ],
+    "pest-control:shreveport": [
+      {
+        question: "Why are termites a Shreveport concern?",
+        answer:
+          "Warm humidity and older wood in Highland, South Highlands, and mid-century neighborhoods keep subterranean termites active. Mud tubes on a foundation wall deserve an inspection.",
+      },
+      {
+        question: "Can I request a WDI certificate in Shreveport?",
+        answer:
+          "Yes. Say if you need a wood-destroying insect certificate for a sale or refinance, a treatment, or both.",
+      },
+      {
+        question: "Which Shreveport ZIPs does pest control cover?",
+        answer: "Shreveport pest and termite requests cover the Caddo Parish city ZIPs listed on this page.",
+      },
+    ],
+    "pest-control:bossier-city": [
+      {
+        question: "Do Bossier City slab homes still get termites?",
+        answer:
+          "Yes. 71111 and 71112 slabs can hide termite entry at expansion joints, bath traps, and wood that touches soil near patios.",
+      },
+      {
+        question: "Are mosquitoes part of Bossier City pest plans?",
+        answer:
+          "Yes. Warm months bring mosquito pressure around drainage and shaded yards. A barrier plan can include mosquitoes, ants, and roaches.",
+      },
+      {
+        question: "Should a Bossier City request mention a home sale?",
+        answer:
+          "Yes. If a WDI certificate is needed on a deadline, put that in the project details and choose Within 1 Week or Emergency as appropriate.",
+      },
+    ],
+    "pest-control:benton": [
+      {
+        question: "Do Benton crawlspaces change termite inspections?",
+        answer:
+          "Yes. 71006 crawlspaces need a look at piers, sills, and damp wood. Say if the house is raised rather than slab.",
+      },
+      {
+        question: "Is Benton pest control Bossier Parish?",
+        answer:
+          "Yes. Benton pest and termite work is Bossier Parish. Include ZIP 71006.",
+      },
+      {
+        question: "Can lake-area moisture increase Benton pests?",
+        answer:
+          "Yes. Damp crawlspaces and shaded lots favor termites, mosquitoes, and roaches. Mention standing water or crawlspace humidity.",
+      },
+    ],
+    "pest-control:haughton": [
+      {
+        question: "What pest calls are common in Haughton?",
+        answer:
+          "Termite inspections, ant trails, and summer mosquitoes show up in 71037 ranch homes. Wood fences and sheds that touch soil are common entry points.",
+      },
+      {
+        question: "Do I need a year-round barrier in Haughton?",
+        answer:
+          "Many homeowners do, because humidity keeps pests active beyond a single summer spray. Say if you want a recurring plan.",
+      },
+      {
+        question: "How do I request Haughton termite service?",
+        answer:
+          "Choose Pest & Termite Control, Haughton, ZIP 71037, and say whether you need treatment, a WDI certificate, or general pest control.",
+      },
+    ],
+    "pest-control:greenwood": [
+      {
+        question: "Are Greenwood pest jobs different from Shreveport city service?",
+        answer:
+          "They can be. 71033 homes may have crawlspaces, wells, or outbuildings that need inspection along with the main house.",
+      },
+      {
+        question: "Should I mention a detached shop in Greenwood?",
+        answer:
+          "Yes. Termites and rodents often show up in shops and sheds first. Include outbuildings in the details.",
+      },
+      {
+        question: "Is Greenwood pest control Caddo Parish?",
+        answer:
+          "Yes. Greenwood is Caddo Parish and is not automatically covered by a Shreveport-only pest slot.",
+      },
+    ],
+    "pest-control:keithville": [
+      {
+        question: "Why mention acreage on a Keithville pest form?",
+        answer:
+          "71047 properties often have barns, wood piles, and moisture near ditches. Those conditions change mosquito, termite, and rodent pressure.",
+      },
+      {
+        question: "Can I request a WDI certificate for a Keithville sale?",
+        answer:
+          "Yes. Say that a certificate is needed and whether the house is on a slab or piers.",
+      },
+      {
+        question: "Is Keithville pest control Caddo Parish?",
+        answer:
+          "Yes. Keithville is Caddo Parish. Routing looks for a Keithville, Caddo, or all-NWLA pest slot.",
+      },
+    ],
+    "pest-control:stonewall": [
+      {
+        question: "Is Stonewall pest control DeSoto Parish work?",
+        answer:
+          "Yes. Stonewall, ZIP 71078, is DeSoto Parish. Include that city rather than Shreveport.",
+      },
+      {
+        question: "Do rural Stonewall homes need termite checks?",
+        answer:
+          "Yes. Wood-to-soil contact, older siding, and outbuildings on pasture lots are common inspection points.",
+      },
+      {
+        question: "Can manufactured homes request pest service in Stonewall?",
+        answer:
+          "Yes. Say if the structure is a manufactured home so the inspection covers skirting, piers, and moisture under the floor.",
+      },
+    ],
+    "fencing-concrete:shreveport": [
+      {
+        question: "Do older Shreveport lots need fence permits?",
+        answer:
+          "Often yes. City of Shreveport rules can apply inside city limits, while some Caddo addresses follow parish rules. Confirm before posts go in.",
+      },
+      {
+        question: "Why do Shreveport driveways crack?",
+        answer:
+          "Expansive clay and drainage problems move slabs in neighborhoods from 71105 to 71118. A replacement quote should mention cracks, low spots, and ponding.",
+      },
+      {
+        question: "Which Shreveport ZIPs does fencing and concrete cover?",
+        answer: "Shreveport fencing and concrete requests cover the Caddo Parish city ZIPs listed on this page.",
+      },
+    ],
+    "fencing-concrete:bossier-city": [
+      {
+        question: "Are privacy fences common in Bossier City?",
+        answer:
+          "Yes. Many 71111 and 71112 yards use wood or vinyl privacy fences. Storm wind can rack older wood runs, so say if this is a repair or a full replacement.",
+      },
+      {
+        question: "Should drainage be part of a Bossier City patio quote?",
+        answer:
+          "Yes. Flat east-bank lots can pond water against a patio or foundation after heavy rain. Mention standing water.",
+      },
+      {
+        question: "Who permits a new Bossier City driveway?",
+        answer:
+          "Bossier City or Bossier Parish may apply depending on the boundary. Confirm before forms are set.",
+      },
+    ],
+    "fencing-concrete:benton": [
+      {
+        question: "Do larger Benton lots change fence pricing?",
+        answer:
+          "Yes. 71006 properties often need longer runs, extra gates, and posts set in clay that stays wet near drainage swales.",
+      },
+      {
+        question: "Is Benton fencing and concrete Bossier Parish work?",
+        answer:
+          "Yes. Benton is the Bossier Parish seat. Include ZIP 71006 and whether the job is a fence, driveway, patio, or slab.",
+      },
+      {
+        question: "Can clay soil heave Benton fence posts?",
+        answer:
+          "Yes. Seasonal clay movement can lean posts if holes are shallow or drainage is poor. Ask how posts will be set.",
+      },
+    ],
+    "fencing-concrete:haughton": [
+      {
+        question: "What fencing and concrete work is common in Haughton?",
+        answer:
+          "Privacy fences, driveway replacements, and patio slabs show up in 71037. Open lots also need grading so water does not sit along the fence line.",
+      },
+      {
+        question: "Should I mention an existing cracked Haughton driveway?",
+        answer:
+          "Yes. Note crack width, settlement, and whether water ponds after rain so the quote can include tear-out or overlay.",
+      },
+      {
+        question: "Does Haughton concrete include nearby 71037 addresses?",
+        answer:
+          "Yes. Use Haughton and ZIP 71037 for east Bossier addresses that identify with the town.",
+      },
+    ],
+    "fencing-concrete:greenwood": [
+      {
+        question: "Are Greenwood fence and concrete jobs Caddo Parish?",
+        answer:
+          "Yes. Greenwood, ZIP 71033, generally follows Caddo Parish rules rather than Shreveport city permits.",
+      },
+      {
+        question: "Does west Caddo clay affect Greenwood slabs?",
+        answer:
+          "Yes. Seasonal soil movement can crack driveways and patios. A quote should include base prep and drainage.",
+      },
+      {
+        question: "Can I request both a fence and a patio in Greenwood?",
+        answer:
+          "Yes. Put both scopes in the project details so the matched contractor can price them together or separately.",
+      },
+    ],
+    "fencing-concrete:keithville": [
+      {
+        question: "Do Keithville acreage lots need different fencing?",
+        answer:
+          "Often yes. 71047 properties may want privacy near the house and a longer rural fence or gate farther out. Describe both if needed.",
+      },
+      {
+        question: "Why mention drainage on a Keithville slab request?",
+        answer:
+          "Ditches and clay soil can send water toward a shop slab or driveway. Grading belongs in the same request as the pour.",
+      },
+      {
+        question: "Is Keithville fencing and concrete Caddo Parish?",
+        answer:
+          "Yes. Keithville is Caddo Parish. Routing looks for a Keithville, Caddo, or all-NWLA fencing and concrete slot.",
+      },
+    ],
+    "fencing-concrete:stonewall": [
+      {
+        question: "Is Stonewall fencing and concrete DeSoto Parish work?",
+        answer:
+          "Yes. Stonewall, ZIP 71078, is DeSoto Parish. Do not list it as Shreveport.",
+      },
+      {
+        question: "Do rural Stonewall drives need heavier concrete?",
+        answer:
+          "Some do, especially if trucks or equipment use the drive. Say how the driveway or slab will be used.",
+      },
+      {
+        question: "Can I request a privacy fence for a Stonewall yard?",
+        answer:
+          "Yes. Include material, approximate length, gates, and whether old fence tear-out is needed.",
+      },
+    ],
   };
 
   return (
@@ -754,9 +1405,10 @@ export function getLocalPage(tradeSlug: string, citySlug: string) {
   const title = `${trade.name} in ${city.name}, LA`;
   const description = `${trade.name} matching for ${city.name}, ${city.parish} Parish, Louisiana. Local quotes for ${tradeCopy.work} in ZIPs ${city.zips.join(", ")}.`;
   const intro = `${city.name} sits in ${city.setting}. Homeowners here request ${tradeCopy.work} from an independent Northwest Louisiana matching network that covers ${city.parish} Parish without sending the job through a national call center.`;
+  const tradeCity = TRADE_CITY_NOTES[trade.slug]?.[city.slug];
   const body = [
-    cityCopy.housing,
-    cityCopy.climate,
+    tradeCity?.site ?? cityCopy.housing,
+    tradeCity?.conditions ?? cityCopy.climate,
     `${trade.name} work in ${city.name} follows a local calendar: ${tradeCopy.season} ${tradeCopy.warning}`,
     cityCopy.landmarks,
     cityCopy.permits,

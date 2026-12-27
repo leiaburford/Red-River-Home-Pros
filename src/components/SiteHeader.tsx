@@ -27,7 +27,7 @@ export function SiteHeader() {
           </a>
         </nav>
       </div>
-      <div className="site-shell hidden gap-3 pb-3 text-xs text-[var(--muted)] md:flex">
+      <div className="site-shell hidden flex-wrap gap-3 pb-3 text-xs text-[var(--muted)] md:flex">
         {TRADES.map((trade) => (
           <Link key={trade.slug} href={`/services/${trade.slug}`}>
             {trade.short}

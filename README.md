@@ -1,6 +1,6 @@
 # Red River Home Pros
 
-Independent Northwest Louisiana home-services matching and quote network for construction and remodeling, HVAC, electrical, plumbing, and roofing.
+Independent Northwest Louisiana home-services matching and quote network for construction and remodeling, HVAC, electrical, plumbing, roofing, water and mold restoration, tree removal, pest control, and fencing or concrete.
 
 Covered cities: Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall.
 

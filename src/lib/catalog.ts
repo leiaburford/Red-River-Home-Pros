@@ -34,6 +34,34 @@ export const TRADES = [
     summary:
       "Storm, wind, hail, leak, and replacement work for humid subtropical roofs.",
   },
+  {
+    slug: "water-damage-restoration",
+    name: "Water, Mold & Storm Damage Restoration",
+    short: "Restoration",
+    summary:
+      "Emergency water extraction, flood and storm cleanup, mold remediation, and burst-pipe drying.",
+  },
+  {
+    slug: "tree-removal",
+    name: "Tree Removal & Storm Cleanup",
+    short: "Trees",
+    summary:
+      "Hazardous tree removal, storm debris cleanup, stump grinding, and trimming across NWLA lots.",
+  },
+  {
+    slug: "pest-control",
+    name: "Pest & Termite Control",
+    short: "Pest",
+    summary:
+      "Termite treatment and WDI certificates, mosquito, ant, and roach control, and year-round barrier plans.",
+  },
+  {
+    slug: "fencing-concrete",
+    name: "Fencing & Concrete",
+    short: "Fence & Concrete",
+    summary:
+      "Wood, vinyl, and chain-link privacy fences, plus driveways, patios, slabs, and drainage grading.",
+  },
 ] as const;
 
 export const CITIES = [
@@ -173,6 +201,34 @@ export const GUIDES = [
     trade: "roofing" as TradeSlug,
     summary:
       "How Red River valley storms, heat, and algae affect roofs in Shreveport, Bossier City, and the surrounding towns.",
+  },
+  {
+    slug: "water-mold-storm-restoration",
+    title: "Water, Mold, and Storm Restoration Guide for NWLA",
+    trade: "water-damage-restoration" as TradeSlug,
+    summary:
+      "How flood, burst pipes, humidity, and storm intrusion create drying and mold jobs in Caddo, Bossier, and DeSoto parishes.",
+  },
+  {
+    slug: "tree-removal-storm-cleanup",
+    title: "Tree Removal and Storm Cleanup Guide for Northwest Louisiana",
+    trade: "tree-removal" as TradeSlug,
+    summary:
+      "When to hire hazardous-tree, debris, and stump work after Red River valley wind, including parish access and lot conditions.",
+  },
+  {
+    slug: "pest-termite-nwla",
+    title: "Pest and Termite Hiring Guide for Caddo, Bossier, and DeSoto",
+    trade: "pest-control" as TradeSlug,
+    summary:
+      "Termite pressure, WDI certificates, mosquitoes, and year-round barrier plans for humid Northwest Louisiana homes.",
+  },
+  {
+    slug: "fencing-concrete-clay",
+    title: "Fencing and Concrete Guide: Clay Soil, Drainage, and Privacy",
+    trade: "fencing-concrete" as TradeSlug,
+    summary:
+      "How expansive clay, drainage, and local lot rules affect fences, driveways, patios, and slabs in the seven covered cities.",
   },
 ] as const;
 

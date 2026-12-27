@@ -17,8 +17,8 @@ export default function HomePage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
             {siteName} is an independent matching network for construction, HVAC, electrical,
-            plumbing, and roofing in Shreveport, Bossier City, Benton, Haughton, Greenwood,
-            Keithville, and Stonewall.
+            plumbing, roofing, restoration, tree work, pest control, and fencing or concrete in
+            Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a className="btn btn-primary" href="#quote">

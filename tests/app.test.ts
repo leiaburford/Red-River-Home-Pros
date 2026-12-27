@@ -10,13 +10,20 @@ import { POST as checkout } from "../src/app/api/contractors/checkout/route";
 
 
 describe("local SEO pages", () => {
-  it("builds 35 unique trade-city pages", () => {
+  it("builds 63 unique trade-city pages", () => {
     const pages = allLocalPages();
-    expect(pages).toHaveLength(35);
+    expect(pages).toHaveLength(63);
     const titles = new Set(pages.map((page) => page.title));
-    expect(titles.size).toBe(35);
+    expect(titles.size).toBe(63);
     const intros = new Set(pages.map((page) => page.intro + page.body.join(" ")));
-    expect(intros.size).toBe(35);
+    expect(intros.size).toBe(63);
+  });
+
+  it("includes parish, ZIP, and FAQs on a new restoration page", () => {
+    const page = getLocalPage("water-damage-restoration", "benton");
+    expect(page?.city.parish).toBe("Bossier");
+    expect(page?.city.zips).toContain("71006");
+    expect(page?.faqs.length).toBeGreaterThanOrEqual(3);
   });
 
   it("includes parish, ZIP, and FAQs on a sample page", () => {
@@ -145,8 +152,8 @@ describe("lead routing and rate limits", () => {
 });
 
 describe("catalog coverage", () => {
-  it("covers 5 trades and 7 cities", () => {
-    expect(TRADES).toHaveLength(5);
+  it("covers 9 trades and 7 cities", () => {
+    expect(TRADES).toHaveLength(9);
     expect(CITIES).toHaveLength(7);
   });
 });

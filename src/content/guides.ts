@@ -147,6 +147,118 @@ export function getGuideContent(slug: string) {
         },
       ],
     },
+    "water-mold-storm-restoration": {
+      intro:
+        "Water losses in Northwest Louisiana dry slowly because the air is already humid. A burst pipe in Shreveport, a storm-soaked Bossier City carpet, or a Benton crawlspace leak can all become mold jobs if extraction and drying wait.",
+      sections: [
+        {
+          heading: "Extract, then dry",
+          body: "Standing water should come out first. After that, drying equipment has to fight valley humidity, not just the original leak. Wet insulation, cabinets, and pad are common hidden costs.",
+        },
+        {
+          heading: "Storms, freezes, and mold",
+          body: "Spring wind can open a roof and soak rooms below. A January freeze can split a line that later floods a slab house. Musty odor or visible growth means the request should include mold remediation, not only drying.",
+        },
+        {
+          heading: "Cities covered",
+          body: cityList,
+        },
+      ],
+      faqs: [
+        {
+          question: "Is standing water an emergency?",
+          answer: "Yes. Active flooding, a ceiling that is sagging, or water near electrical equipment should be marked Emergency.",
+        },
+        {
+          question: "Do Caddo, Bossier, and DeSoto jobs dry the same way?",
+          answer: "The climate is similar, but crawlspaces, slabs, and rural access change how equipment is set and how long drying takes.",
+        },
+      ],
+    },
+    "tree-removal-storm-cleanup": {
+      intro:
+        "Tree calls spike after Red River valley wind. Shaded Greenwood and Benton lots often have large hardwoods; more open Haughton and Stonewall properties still lose pines and fence-line trees onto roofs and drives.",
+      sections: [
+        {
+          heading: "Hazard first",
+          body: "A tree on a house, blocking the only drive, or hanging over a service drop is urgent. Cosmetic trimming can wait for a Planning request.",
+        },
+        {
+          heading: "Debris, stumps, and access",
+          body: "Storm cleanup is faster when debris is already piled. Stump grinding needs equipment access. Rural Keithville and Stonewall lots may need a longer setup than a compact Shreveport yard.",
+        },
+        {
+          heading: "Cities covered",
+          body: cityList,
+        },
+      ],
+      faqs: [
+        {
+          question: "Should I cut a storm-fallen tree myself?",
+          answer: "Not if it is under tension, on a structure, or near a line. Request emergency tree help and keep people clear.",
+        },
+        {
+          question: "Does parish location change tree work?",
+          answer: "Access, debris rules, and whether the lot is city or unincorporated can change the job. Name the city and ZIP on the form.",
+        },
+      ],
+    },
+    "pest-termite-nwla": {
+      intro:
+        "Northwest Louisiana humidity favors subterranean termites, mosquitoes, ants, and roaches. Slab homes in Bossier City, crawlspaces in Benton, and rural wood-to-soil contact in Keithville and Stonewall each need a different inspection.",
+      sections: [
+        {
+          heading: "Termites and WDI certificates",
+          body: "A wood-destroying insect certificate is often requested for a sale or refinance. Treatment and the certificate are related but not the same visit. Say which one you need.",
+        },
+        {
+          heading: "Seasonal pests and barrier plans",
+          body: "Mosquitoes peak in warm wet months around ditches, lakes, and shaded yards. Ants and roaches follow moisture. Year-round barrier plans usually outperform a single summer spray.",
+        },
+        {
+          heading: "Cities covered",
+          body: cityList,
+        },
+      ],
+      faqs: [
+        {
+          question: "When is pest control an emergency?",
+          answer: "Active termite swarmers indoors, a severe infestation, or a wasp nest at the only entry can justify an Emergency request.",
+        },
+        {
+          question: "Do I need a WDI certificate in every parish?",
+          answer: "The certificate is tied to the property and the requesting party, not to one city. Include whether a sale, refinance, or treatment is the goal.",
+        },
+      ],
+    },
+    "fencing-concrete-clay": {
+      intro:
+        "Fences and flatwork in Caddo, Bossier, and DeSoto sit on expansive clay. Posts heave, driveways crack, and patios pond water unless base prep and drainage are part of the quote.",
+      sections: [
+        {
+          heading: "Privacy fences",
+          body: "Wood, vinyl, and chain-link all show up locally. Storm wind can rack older wood fences in Bossier City and Haughton. Say the material, length, and whether gates or a tear-out are included.",
+        },
+        {
+          heading: "Driveways, patios, slabs, and grading",
+          body: "Clay movement and poor drainage crack slabs and hold water against foundations. A concrete quote should mention existing cracks, low spots, and whether the pour is a driveway, patio, or building slab.",
+        },
+        {
+          heading: "Cities covered",
+          body: cityList,
+        },
+      ],
+      faqs: [
+        {
+          question: "Do I need a permit for a new fence or driveway?",
+          answer: "Often yes. Shreveport, Bossier City, and the unincorporated parish offices do not share one desk. Confirm before posts or forms go in.",
+        },
+        {
+          question: "Why mention drainage on a fence request?",
+          answer: "Water that sits along a fence line shortens post life and can undermine nearby concrete. Grading belongs in the same conversation.",
+        },
+      ],
+    },
   };
 
   const article = articles[slug];
