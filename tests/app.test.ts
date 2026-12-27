@@ -1,0 +1,159 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { allLocalPages, getLocalPage } from "../src/content/local";
+import { CITIES, TRADES } from "../src/lib/catalog";
+import { leadSchema, isSafeWebhookUrl } from "../src/lib/validation";
+import { sql } from "../src/lib/db";
+import { findExclusiveContractor } from "../src/lib/routing";
+import { enforceRateLimit } from "../src/lib/rate-limit";
+import { POST as submitLead } from "../src/app/api/leads/route";
+import { POST as checkout } from "../src/app/api/contractors/checkout/route";
+
+
+describe("local SEO pages", () => {
+  it("builds 63 unique trade-city pages", () => {
+    const pages = allLocalPages();
+    expect(pages).toHaveLength(63);
+    const titles = new Set(pages.map((page) => page.title));
+    expect(titles.size).toBe(63);
+    const intros = new Set(pages.map((page) => page.intro + page.body.join(" ")));
+    expect(intros.size).toBe(63);
+  });
+
+  it("includes parish, ZIP, and FAQs on a new restoration page", () => {
+    const page = getLocalPage("water-damage-restoration", "benton");
+    expect(page?.city.parish).toBe("Bossier");
+    expect(page?.city.zips).toContain("71006");
+    expect(page?.faqs.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("includes parish, ZIP, and FAQs on a sample page", () => {
+    const page = getLocalPage("hvac", "stonewall");
+    expect(page?.city.parish).toBe("DeSoto");
+    expect(page?.city.zips).toContain("71078");
+    expect(page?.faqs.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("validation", () => {
+  it("rejects missing TCPA consent", () => {
+    const result = leadSchema.safeParse({
+      name: "Pat Homeowner",
+      phone: "3185550100",
+      email: "pat@example.com",
+      zip: "71101",
+      city: "shreveport",
+      trade: "hvac",
+      details: "AC is blowing warm air upstairs.",
+      urgency: "Emergency",
+      tcpaConsent: false,
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("blocks private webhook URLs", () => {
+    expect(isSafeWebhookUrl("https://example.com/hooks/leads")).toBe(true);
+    expect(isSafeWebhookUrl("http://example.com/hooks")).toBe(false);
+    expect(isSafeWebhookUrl("https://127.0.0.1/hooks")).toBe(false);
+  });
+});
+
+describe("lead routing and rate limits", () => {
+  beforeAll(async () => {
+    await sql("select 1");
+  });
+
+  it("stores an unassigned lead when no slot is active", async () => {
+    const response = await submitLead(
+      new Request("http://localhost/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.10" },
+        body: JSON.stringify({
+          name: "Pat Homeowner",
+          phone: "3185550100",
+          email: "pat@example.com",
+          zip: "71101",
+          city: "shreveport",
+          trade: "plumbing",
+          details: "Kitchen sink is leaking under the cabinet.",
+          urgency: "Within 1 Week",
+          tcpaConsent: true,
+        }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    const payload = await response.json();
+    expect(payload.status).toBe("unassigned");
+  });
+
+  it("routes a lead to an active exclusive contractor", async () => {
+    const contractors = await sql<{ id: string }>(
+      `insert into contractors (business_name, contact_name, email, active)
+       values ('Red River Air', 'Alex Tech', 'hvac@example.com', true) returning id`,
+    );
+    await sql(
+      `insert into contractor_slots (contractor_id, trade, coverage, city, monthly_cents, active)
+       values ($1, 'hvac', 'city', 'bossier-city', 29900, true)`,
+      [contractors[0].id],
+    );
+    const match = await findExclusiveContractor("hvac", "bossier-city");
+    expect(match?.business_name).toBe("Red River Air");
+
+    const response = await submitLead(
+      new Request("http://localhost/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.11" },
+        body: JSON.stringify({
+          name: "Jordan Homeowner",
+          phone: "3185550199",
+          email: "jordan@example.com",
+          zip: "71111",
+          city: "bossier-city",
+          trade: "hvac",
+          details: "Downstairs AC will not start after the storm.",
+          urgency: "Emergency",
+          tcpaConsent: true,
+        }),
+      }),
+    );
+    const payload = await response.json();
+    expect(payload.status).toBe("routed");
+  });
+
+  it("rate limits repeated submissions from one IP", async () => {
+    const bucket = "test-bucket";
+    let last = { allowed: true, count: 0, remaining: 0 };
+    for (let i = 0; i < 9; i += 1) {
+      last = await enforceRateLimit(bucket, 8);
+    }
+    expect(last.allowed).toBe(false);
+  });
+
+  it("records a contractor reservation when Stripe is unset", async () => {
+    delete process.env.STRIPE_SECRET_KEY;
+    const response = await checkout(
+      new Request("http://localhost/api/contractors/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.12" },
+        body: JSON.stringify({
+          businessName: "Parish Roof Co",
+          contactName: "Sam Roofer",
+          email: "sam@example.com",
+          phone: "3185550144",
+          trade: "roofing",
+          coverage: "parish",
+          parish: "caddo",
+        }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    const payload = await response.json();
+    expect(payload.mode).toBe("preview");
+  });
+});
+
+describe("catalog coverage", () => {
+  it("covers 9 trades and 7 cities", () => {
+    expect(TRADES).toHaveLength(9);
+    expect(CITIES).toHaveLength(7);
+  });
+});
