@@ -1,5 +1,5 @@
 import { CITIES, TRADES } from "@/lib/catalog";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, ORGANIZATION_SAME_AS } from "@/lib/site";
 
 export const HOMEPAGE_DESCRIPTION =
   "Independent matching and quote network for construction, HVAC, electrical, plumbing, roofing, restoration, tree work, pest control, and fencing or concrete in Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall across Caddo, Bossier, and DeSoto parishes, LA.";
@@ -52,6 +52,7 @@ export type HomepageJsonLd = [
     name: string;
     url: string;
     logo: string;
+    sameAs: readonly string[];
     description: string;
     areaServed: AreaServed;
     hasOfferCatalog: {
@@ -112,6 +113,7 @@ export function homepageJsonLd(siteName: string, siteUrl: string): HomepageJsonL
       name: siteName,
       url: siteUrl,
       logo: absoluteUrl(siteUrl, BRAND_LOGO_PATH),
+      sameAs: ORGANIZATION_SAME_AS,
       description: HOMEPAGE_DESCRIPTION,
       areaServed: served,
       hasOfferCatalog: {

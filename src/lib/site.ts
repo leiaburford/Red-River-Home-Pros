@@ -3,6 +3,19 @@ import { headers } from "next/headers";
 export const DEFAULT_SITE_NAME = "Red River Home Pros";
 export const DEFAULT_SITE_URL = "https://redriverhomepros.com";
 
+export const ORGANIZATION_SAME_AS = [
+  "https://bsky.app/profile/redriverhomepros.com",
+  "https://medium.com/@redriverhomepros",
+  "https://redriverhomepros.substack.com",
+  "https://substack.com/@redriverhomepros",
+] as const;
+
+export const FOLLOW_LINKS = [
+  { label: "Bluesky", href: "https://bsky.app/profile/redriverhomepros.com" },
+  { label: "Medium", href: "https://medium.com/@redriverhomepros" },
+  { label: "Substack", href: "https://redriverhomepros.substack.com" },
+] as const;
+
 export function getSiteName() {
   return process.env.SITE_NAME?.trim() || DEFAULT_SITE_NAME;
 }
