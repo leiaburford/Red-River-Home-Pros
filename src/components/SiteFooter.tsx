@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CITIES, TRADES } from "@/lib/catalog";
-import { getSiteName } from "@/lib/site";
+import { FOLLOW_LINKS, getSiteName } from "@/lib/site";
 
 export function SiteFooter() {
   const siteName = getSiteName();
@@ -41,6 +41,17 @@ export function SiteFooter() {
             <Link href="/terms">Terms</Link>
             {" · "}
             <Link href="/admin">Admin</Link>
+          </p>
+          <p className="mt-3 text-xs text-[#e4d8c4]">
+            Follow us
+            {FOLLOW_LINKS.map((link) => (
+              <span key={link.href}>
+                {" · "}
+                <a href={link.href} rel="me noopener" target="_blank">
+                  {link.label}
+                </a>
+              </span>
+            ))}
           </p>
         </div>
       </div>

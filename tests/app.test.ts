@@ -193,6 +193,13 @@ describe("homepage JSON-LD", () => {
       name: "Red River Home Pros",
       url: "https://redriverhomepros.com",
       logo: "https://redriverhomepros.com/icon-512.png",
+      sameAs: [
+        "https://bsky.app/profile/redriverhomepros.com",
+        "https://medium.com/@redriverhomepros",
+        "https://redriverhomepros.substack.com",
+        "https://substack.com/@redriverhomepros",
+        "https://www.pinterest.com/redriverhomepros/",
+      ],
     });
     expect(website.publisher["@id"]).toBe(organization["@id"]);
     expect(organization.hasOfferCatalog.itemListElement.map((offer) => offer.itemOffered.url)).toEqual(
@@ -223,13 +230,26 @@ describe("brand and about signals", () => {
   it("describes the independent network and disclaims similarly named companies", () => {
     const about = readFileSync(path.join(__dirname, "../src/app/about/page.tsx"), "utf8");
     const footer = readFileSync(path.join(__dirname, "../src/components/SiteFooter.tsx"), "utf8");
+    const site = readFileSync(path.join(__dirname, "../src/lib/site.ts"), "utf8");
     expect(about).toMatch(/independent home-services matching network/i);
     expect(about).toMatch(/Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall/);
     expect(about).toMatch(/Caddo, Bossier, and DeSoto parishes/);
     expect(about).toMatch(/not affiliated with similarly named companies, including Red River/);
     expect(about).toMatch(/Remodelers/);
     expect(footer).toMatch(/href="\/about"/);
-    expect(`${about}\n${footer}`).not.toMatch(
+    expect(footer).toMatch(/Follow us/);
+    expect(footer).toMatch(/FOLLOW_LINKS/);
+    expect(footer).toMatch(/rel="me noopener"/);
+    expect(footer).toMatch(/target="_blank"/);
+    expect(site).toMatch(/https:\/\/bsky\.app\/profile\/redriverhomepros\.com/);
+    expect(site).toMatch(/https:\/\/medium\.com\/@redriverhomepros/);
+    expect(site).toMatch(/https:\/\/redriverhomepros\.substack\.com/);
+    expect(site).toMatch(/https:\/\/substack\.com\/@redriverhomepros/);
+    expect(site).toMatch(/https:\/\/www\.pinterest\.com\/redriverhomepros\//);
+    const layout = readFileSync(path.join(__dirname, "../src/app/layout.tsx"), "utf8");
+    expect(layout).toMatch(/p:domain_verify/);
+    expect(layout).toMatch(/2a9922c877cd533e853076616e0916bd/);
+    expect(`${about}\n${footer}\n${site}`).not.toMatch(
       /Leia|Burford|Keller Williams|telephone|streetAddress|aggregateRating|reviewRating/i,
     );
   });
