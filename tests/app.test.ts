@@ -198,6 +198,7 @@ describe("homepage JSON-LD", () => {
         "https://medium.com/@redriverhomepros",
         "https://redriverhomepros.substack.com",
         "https://substack.com/@redriverhomepros",
+        "https://www.pinterest.com/redriverhomepros/",
       ],
     });
     expect(website.publisher["@id"]).toBe(organization["@id"]);
@@ -244,6 +245,10 @@ describe("brand and about signals", () => {
     expect(site).toMatch(/https:\/\/medium\.com\/@redriverhomepros/);
     expect(site).toMatch(/https:\/\/redriverhomepros\.substack\.com/);
     expect(site).toMatch(/https:\/\/substack\.com\/@redriverhomepros/);
+    expect(site).toMatch(/https:\/\/www\.pinterest\.com\/redriverhomepros\//);
+    const layout = readFileSync(path.join(__dirname, "../src/app/layout.tsx"), "utf8");
+    expect(layout).toMatch(/p:domain_verify/);
+    expect(layout).toMatch(/2a9922c877cd533e853076616e0916bd/);
     expect(`${about}\n${footer}\n${site}`).not.toMatch(
       /Leia|Burford|Keller Williams|telephone|streetAddress|aggregateRating|reviewRating/i,
     );

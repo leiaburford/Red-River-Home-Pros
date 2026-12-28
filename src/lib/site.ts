@@ -8,12 +8,14 @@ export const ORGANIZATION_SAME_AS = [
   "https://medium.com/@redriverhomepros",
   "https://redriverhomepros.substack.com",
   "https://substack.com/@redriverhomepros",
+  "https://www.pinterest.com/redriverhomepros/",
 ] as const;
 
 export const FOLLOW_LINKS = [
   { label: "Bluesky", href: "https://bsky.app/profile/redriverhomepros.com" },
   { label: "Medium", href: "https://medium.com/@redriverhomepros" },
   { label: "Substack", href: "https://redriverhomepros.substack.com" },
+  { label: "Pinterest", href: "https://www.pinterest.com/redriverhomepros/" },
 ] as const;
 
 export function getSiteName() {
