@@ -1,12 +1,16 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CITIES, GUIDES, TRADES } from "@/lib/catalog";
-import { getSiteName } from "@/lib/site";
+import { homepageJsonLd } from "@/lib/homepage-jsonld";
+import { getSiteName, getSiteUrl } from "@/lib/site";
 
-export default function HomePage() {
+export default async function HomePage() {
   const siteName = getSiteName();
+  const siteUrl = await getSiteUrl();
   return (
     <div className="site-shell grid gap-10 py-10">
+      <JsonLd data={homepageJsonLd(siteName, siteUrl)} />
       <section className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--river)]">

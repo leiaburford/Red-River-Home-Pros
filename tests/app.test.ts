@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { allLocalPages, getLocalPage } from "../src/content/local";
 import { CITIES, TRADES } from "../src/lib/catalog";
+import { homepageJsonLd } from "../src/lib/homepage-jsonld";
 import { leadSchema, isSafeWebhookUrl } from "../src/lib/validation";
 import { sql } from "../src/lib/db";
 import { findExclusiveContractor } from "../src/lib/routing";
@@ -155,5 +156,47 @@ describe("catalog coverage", () => {
   it("covers 9 trades and 7 cities", () => {
     expect(TRADES).toHaveLength(9);
     expect(CITIES).toHaveLength(7);
+  });
+});
+
+describe("homepage JSON-LD", () => {
+  it("covers the website, organization, trades, and seven cities without personal or contact details", () => {
+    const data = homepageJsonLd("Red River Home Pros", "https://redriverhomepros.com");
+    const serialized = JSON.stringify(data);
+    const [website, organization, trades] = JSON.parse(serialized) as typeof data;
+
+    expect(website).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Red River Home Pros",
+      url: "https://redriverhomepros.com",
+    });
+    expect(website.areaServed.map((place) => place.name)).toEqual(CITIES.map((city) => city.name));
+    expect(website.areaServed.map((place) => place.containedInPlace.name)).toEqual(
+      CITIES.map((city) => `${city.parish} Parish, Louisiana`),
+    );
+
+    expect(organization).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Red River Home Pros",
+      url: "https://redriverhomepros.com",
+    });
+    expect(organization.hasOfferCatalog.itemListElement.map((offer) => offer.itemOffered.url)).toEqual(
+      TRADES.map((trade) => `https://redriverhomepros.com/services/${trade.slug}`),
+    );
+
+    expect(trades).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      numberOfItems: 9,
+    });
+    expect(trades.itemListElement.map((item) => item.url)).toEqual(
+      TRADES.map((trade) => `https://redriverhomepros.com/services/${trade.slug}`),
+    );
+
+    expect(serialized).not.toMatch(
+      /Leia|Burford|Keller Williams|telephone|streetAddress|aggregateRating|reviewRating/i,
+    );
   });
 });
