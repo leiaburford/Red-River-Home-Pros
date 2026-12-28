@@ -4,6 +4,8 @@ import { absoluteUrl } from "@/lib/site";
 export const HOMEPAGE_DESCRIPTION =
   "Independent matching and quote network for construction, HVAC, electrical, plumbing, roofing, restoration, tree work, pest control, and fencing or concrete in Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall across Caddo, Bossier, and DeSoto parishes, LA.";
 
+export const BRAND_LOGO_PATH = "/icon-512.png";
+
 function areaServed() {
   return CITIES.map((city) => ({
     "@type": "City" as const,
@@ -17,8 +19,17 @@ function areaServed() {
 
 type AreaServed = ReturnType<typeof areaServed>;
 
+export function organizationId(siteUrl: string) {
+  return `${siteUrl.replace(/\/$/, "")}/#organization`;
+}
+
+export function websiteId(siteUrl: string) {
+  return `${siteUrl.replace(/\/$/, "")}/#website`;
+}
+
 type OrganizationRef = {
   "@type": "Organization";
+  "@id": string;
   name: string;
   url: string;
 };
@@ -27,6 +38,7 @@ export type HomepageJsonLd = [
   {
     "@context": "https://schema.org";
     "@type": "WebSite";
+    "@id": string;
     name: string;
     url: string;
     description: string;
@@ -36,8 +48,10 @@ export type HomepageJsonLd = [
   {
     "@context": "https://schema.org";
     "@type": "Organization";
+    "@id": string;
     name: string;
     url: string;
+    logo: string;
     description: string;
     areaServed: AreaServed;
     hasOfferCatalog: {
@@ -72,8 +86,10 @@ export type HomepageJsonLd = [
 
 export function homepageJsonLd(siteName: string, siteUrl: string): HomepageJsonLd {
   const served = areaServed();
+  const orgId = organizationId(siteUrl);
   const organization: OrganizationRef = {
     "@type": "Organization",
+    "@id": orgId,
     name: siteName,
     url: siteUrl,
   };
@@ -82,6 +98,7 @@ export function homepageJsonLd(siteName: string, siteUrl: string): HomepageJsonL
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": websiteId(siteUrl),
       name: siteName,
       url: siteUrl,
       description: HOMEPAGE_DESCRIPTION,
@@ -91,8 +108,10 @@ export function homepageJsonLd(siteName: string, siteUrl: string): HomepageJsonL
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": orgId,
       name: siteName,
       url: siteUrl,
+      logo: absoluteUrl(siteUrl, BRAND_LOGO_PATH),
       description: HOMEPAGE_DESCRIPTION,
       areaServed: served,
       hasOfferCatalog: {

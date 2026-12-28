@@ -2,6 +2,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { allLocalPages, getLocalPage } from "../src/content/local";
 import { CITIES, TRADES } from "../src/lib/catalog";
 import { homepageJsonLd } from "../src/lib/homepage-jsonld";
+import sitemap from "../src/app/sitemap";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { leadSchema, isSafeWebhookUrl } from "../src/lib/validation";
 import { sql } from "../src/lib/db";
 import { findExclusiveContractor } from "../src/lib/routing";
@@ -168,8 +171,15 @@ describe("homepage JSON-LD", () => {
     expect(website).toMatchObject({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://redriverhomepros.com/#website",
       name: "Red River Home Pros",
       url: "https://redriverhomepros.com",
+      publisher: {
+        "@type": "Organization",
+        "@id": "https://redriverhomepros.com/#organization",
+        name: "Red River Home Pros",
+        url: "https://redriverhomepros.com",
+      },
     });
     expect(website.areaServed.map((place) => place.name)).toEqual(CITIES.map((city) => city.name));
     expect(website.areaServed.map((place) => place.containedInPlace.name)).toEqual(
@@ -179,9 +189,12 @@ describe("homepage JSON-LD", () => {
     expect(organization).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://redriverhomepros.com/#organization",
       name: "Red River Home Pros",
       url: "https://redriverhomepros.com",
+      logo: "https://redriverhomepros.com/icon-512.png",
     });
+    expect(website.publisher["@id"]).toBe(organization["@id"]);
     expect(organization.hasOfferCatalog.itemListElement.map((offer) => offer.itemOffered.url)).toEqual(
       TRADES.map((trade) => `https://redriverhomepros.com/services/${trade.slug}`),
     );
@@ -196,6 +209,27 @@ describe("homepage JSON-LD", () => {
     );
 
     expect(serialized).not.toMatch(
+      /Leia|Burford|Keller Williams|telephone|streetAddress|aggregateRating|reviewRating/i,
+    );
+  });
+});
+
+describe("brand and about signals", () => {
+  it("lists the about page in the sitemap", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain("https://redriverhomepros.com/about");
+  });
+
+  it("describes the independent network and disclaims similarly named companies", () => {
+    const about = readFileSync(path.join(__dirname, "../src/app/about/page.tsx"), "utf8");
+    const footer = readFileSync(path.join(__dirname, "../src/components/SiteFooter.tsx"), "utf8");
+    expect(about).toMatch(/independent home-services matching network/i);
+    expect(about).toMatch(/Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall/);
+    expect(about).toMatch(/Caddo, Bossier, and DeSoto parishes/);
+    expect(about).toMatch(/not affiliated with similarly named companies, including Red River/);
+    expect(about).toMatch(/Remodelers/);
+    expect(footer).toMatch(/href="\/about"/);
+    expect(`${about}\n${footer}`).not.toMatch(
       /Leia|Burford|Keller Williams|telephone|streetAddress|aggregateRating|reviewRating/i,
     );
   });

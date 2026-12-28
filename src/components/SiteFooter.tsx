@@ -34,6 +34,8 @@ export function SiteFooter() {
             ))}
           </ul>
           <p className="mt-4 text-sm">
+            <Link href="/about">About</Link>
+            {" · "}
             <Link href="/privacy">Privacy</Link>
             {" · "}
             <Link href="/terms">Terms</Link>
