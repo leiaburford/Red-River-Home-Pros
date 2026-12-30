@@ -5,11 +5,11 @@ import { organizationId } from "@/lib/homepage-jsonld";
 import { absoluteUrl, getSiteName, getSiteUrl } from "@/lib/site";
 
 export async function generateMetadata() {
-  const siteName = getSiteName();
   const siteUrl = await getSiteUrl();
   return {
-    title: "About",
-    description: `${siteName} is an independent home-services matching network for Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall in Caddo, Bossier, and DeSoto parishes, Louisiana.`,
+    title: { absolute: "About Red River Home Pros | Northwest Louisiana" },
+    description:
+      "Red River Home Pros is an independent matching network for Shreveport, Bossier City, and nearby Northwest Louisiana cities.",
     alternates: { canonical: absoluteUrl(siteUrl, "/about") },
   };
 }

@@ -3,7 +3,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CITIES, GUIDES, TRADES } from "@/lib/catalog";
 import { homepageJsonLd } from "@/lib/homepage-jsonld";
-import { getSiteName, getSiteUrl } from "@/lib/site";
+import { homepageSeo, pageMetadata } from "@/lib/seo-metadata";
+import { absoluteUrl, getSiteName, getSiteUrl } from "@/lib/site";
+
+export async function generateMetadata() {
+  const siteUrl = await getSiteUrl();
+  return pageMetadata(homepageSeo(), absoluteUrl(siteUrl, "/"));
+}
 
 export default async function HomePage() {
   const siteName = getSiteName();

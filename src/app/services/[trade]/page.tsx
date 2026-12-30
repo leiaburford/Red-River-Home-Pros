@@ -4,7 +4,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getTradeHub } from "@/content/hubs";
 import { TRADES } from "@/lib/catalog";
+import { pageMetadata, serviceHubSeo } from "@/lib/seo-metadata";
 import { absoluteUrl, getSiteName, getSiteUrl } from "@/lib/site";
+import type { TradeSlug } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return TRADES.map((trade) => ({ trade: trade.slug }));
@@ -15,11 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ trade: st
   const hub = getTradeHub(trade);
   if (!hub) return {};
   const siteUrl = await getSiteUrl();
-  return {
-    title: hub.title,
-    description: hub.description,
-    alternates: { canonical: absoluteUrl(siteUrl, `/services/${trade}`) },
-  };
+  return pageMetadata(serviceHubSeo(trade as TradeSlug), absoluteUrl(siteUrl, `/services/${trade}`));
 }
 
 export default async function TradeHubPage({ params }: { params: Promise<{ trade: string }> }) {

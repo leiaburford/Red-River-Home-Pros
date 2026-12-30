@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { allLocalPages, getLocalPage } from "@/content/local";
+import { pageMetadata, serviceCitySeo } from "@/lib/seo-metadata";
 import { absoluteUrl, getSiteName, getSiteUrl } from "@/lib/site";
+import type { CitySlug, TradeSlug } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return allLocalPages().map((page) => ({ trade: page.trade.slug, city: page.city.slug }));
@@ -17,11 +19,10 @@ export async function generateMetadata({
   const page = getLocalPage(trade, city);
   if (!page) return {};
   const siteUrl = await getSiteUrl();
-  return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: absoluteUrl(siteUrl, `/services/${trade}/${city}`) },
-  };
+  return pageMetadata(
+    serviceCitySeo(trade as TradeSlug, city as CitySlug),
+    absoluteUrl(siteUrl, `/services/${trade}/${city}`),
+  );
 }
 
 export default async function LocalServicePage({

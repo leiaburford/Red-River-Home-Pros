@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { QuoteForm } from "@/components/QuoteForm";
 
-export const metadata = { title: "Thank you" };
+export const metadata = {
+  title: { absolute: "Thank You | Red River Home Pros" },
+  description: "Your Northwest Louisiana home-service quote request was received.",
+  alternates: { canonical: "/thank-you" },
+};
 
 export default function ThankYouPage() {
   return (

@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { allLocalPages, getLocalPage } from "../src/content/local";
 import { CITIES, TRADES } from "../src/lib/catalog";
 import { homepageJsonLd } from "../src/lib/homepage-jsonld";
+import { allIndexedSeoPages } from "../src/lib/seo-metadata";
 import sitemap from "../src/app/sitemap";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -221,6 +222,41 @@ describe("homepage JSON-LD", () => {
   });
 });
 
+describe("SEO titles, descriptions, and uniqueness", () => {
+  it("keeps indexed titles and descriptions unique, short, and free of ZIP lists", () => {
+    const pages = allIndexedSeoPages();
+    const titles = pages.map((page) => page.title);
+    const descriptions = pages.map((page) => page.description);
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+    for (const page of pages) {
+      expect(page.title.length).toBeLessThanOrEqual(60);
+      expect(page.description.length).toBeLessThanOrEqual(155);
+      expect(page.description).not.toMatch(/ZIPs?\s+\d{5}/i);
+      expect(`${page.title} ${page.description}`).not.toMatch(
+        /Leia|Burford|Keller Williams/i,
+      );
+    }
+  });
+
+  it("uses the approved homepage and Shreveport pest-control metadata", () => {
+    const pages = Object.fromEntries(allIndexedSeoPages().map((page) => [page.path, page]));
+    expect(pages["/"]).toMatchObject({
+      title: "Northwest Louisiana Home Services | Red River Home Pros",
+      description:
+        "Find home services in Northwest Louisiana, including Shreveport and Bossier City, for repairs and remodeling. Compare free quotes from local pros.",
+    });
+    expect(pages["/services/pest-control/shreveport"]).toMatchObject({
+      title: "Pest Control in Shreveport, LA | Red River Home Pros",
+      description:
+        "Looking for pest control near you in Shreveport, LA? Find help with termites, mosquitoes, ants, and roaches. Compare free quotes from local pros.",
+    });
+    expect(pages["/services/hvac/bossier-city"]?.title).toBe(
+      "Air Conditioning Service in Bossier City, LA",
+    );
+  });
+});
+
 describe("brand and about signals", () => {
   it("lists the about page in the sitemap", () => {
     const urls = sitemap().map((entry) => entry.url);
@@ -232,8 +268,10 @@ describe("brand and about signals", () => {
     const footer = readFileSync(path.join(__dirname, "../src/components/SiteFooter.tsx"), "utf8");
     const site = readFileSync(path.join(__dirname, "../src/lib/site.ts"), "utf8");
     expect(about).toMatch(/independent home-services matching network/i);
-    expect(about).toMatch(/Shreveport, Bossier City, Benton, Haughton, Greenwood, Keithville, and Stonewall/);
-    expect(about).toMatch(/Caddo, Bossier, and DeSoto parishes/);
+    expect(about).toMatch(/Shreveport, Bossier City,/);
+    expect(about).toMatch(/Benton, Haughton, Greenwood, Keithville, and Stonewall/);
+    expect(about).toMatch(/Caddo, Bossier,/);
+    expect(about).toMatch(/and DeSoto parishes/);
     expect(about).toMatch(/not affiliated with similarly named companies, including Red River/);
     expect(about).toMatch(/Remodelers/);
     expect(footer).toMatch(/href="\/about"/);

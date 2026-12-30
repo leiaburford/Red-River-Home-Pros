@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getGuideContent } from "@/content/guides";
 import { GUIDES } from "@/lib/catalog";
+import { guideSeo, pageMetadata } from "@/lib/seo-metadata";
 import { absoluteUrl, getSiteName, getSiteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -12,13 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = getGuideContent(slug);
-  if (!guide) return {};
+  const seo = guideSeo(slug);
+  if (!guide || !seo) return {};
   const siteUrl = await getSiteUrl();
-  return {
-    title: guide.title,
-    description: guide.summary,
-    alternates: { canonical: absoluteUrl(siteUrl, `/guides/${slug}`) },
-  };
+  return pageMetadata(seo, absoluteUrl(siteUrl, `/guides/${slug}`));
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
