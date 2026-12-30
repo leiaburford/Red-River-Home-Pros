@@ -3,8 +3,10 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { GUIDES } from "@/lib/catalog";
 
 export const metadata = {
-  title: "Local guides",
-  description: "Cost and seasonal guides for Northwest Louisiana home services.",
+  title: { absolute: "Local Home Service Guides | Red River Home Pros" },
+  description:
+    "Read cost and seasonal guides for home services in Northwest Louisiana, including Shreveport and Bossier City.",
+  alternates: { canonical: "/guides" },
 };
 
 export default function GuidesPage() {

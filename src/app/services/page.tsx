@@ -3,8 +3,10 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { CITIES, TRADES } from "@/lib/catalog";
 
 export const metadata = {
-  title: "Home services",
-  description: "Trade hubs and local pages for Northwest Louisiana home services.",
+  title: { absolute: "Home Services in Northwest Louisiana | Red River Home Pros" },
+  description:
+    "Browse trade hubs and local pages for home services in Northwest Louisiana, including Shreveport and Bossier City.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

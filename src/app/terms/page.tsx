@@ -1,7 +1,12 @@
 import { QuoteForm } from "@/components/QuoteForm";
 import { getSiteName } from "@/lib/site";
 
-export const metadata = { title: "Terms" };
+export const metadata = {
+  title: { absolute: "Terms | Red River Home Pros" },
+  description:
+    "Read the terms for using the Red River Home Pros matching and quote network in Northwest Louisiana.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   const siteName = getSiteName();

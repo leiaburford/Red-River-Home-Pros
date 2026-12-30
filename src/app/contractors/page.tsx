@@ -2,9 +2,10 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { ContractorCheckout } from "@/components/ContractorCheckout";
 
 export const metadata = {
-  title: "Contractor exclusive spots",
+  title: { absolute: "Contractor Exclusive Spots | Red River Home Pros" },
   description:
     "Reserve an exclusive Northwest Louisiana trade slot: single city, parish-wide, or all seven cities.",
+  alternates: { canonical: "/contractors" },
 };
 
 export default function ContractorsPage() {

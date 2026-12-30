@@ -1,7 +1,12 @@
 import { QuoteForm } from "@/components/QuoteForm";
 import { getSiteName } from "@/lib/site";
 
-export const metadata = { title: "Privacy" };
+export const metadata = {
+  title: { absolute: "Privacy | Red River Home Pros" },
+  description:
+    "Learn how Red River Home Pros collects and uses quote-request details for Northwest Louisiana home-service matching.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   const siteName = getSiteName();

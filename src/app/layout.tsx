@@ -28,7 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Independent matching and quote network for construction, HVAC, electrical, plumbing, roofing, restoration, tree work, pest control, and fencing or concrete in Shreveport, Bossier City, and nearby Northwest Louisiana cities.",
     applicationName: siteName,
-    alternates: { canonical: "/" },
     other: {
       "p:domain_verify": "2a9922c877cd533e853076616e0916bd",
     },
