@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
+import { RelatedRankingLinks } from "@/components/RelatedRankingLinks";
 import { getGuideContent } from "@/content/guides";
 import { GUIDES } from "@/lib/catalog";
 import { guideSeo, pageMetadata } from "@/lib/seo-metadata";
@@ -52,6 +53,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
           ))}
         </div>
+        <RelatedRankingLinks path={`/guides/${slug}`} />
         <h2 className="mt-8 font-serif text-2xl">Guide questions</h2>
         <div className="mt-3 grid gap-3">
           {guide.faqs.map((faq) => (

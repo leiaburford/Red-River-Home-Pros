@@ -68,14 +68,14 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Looking for pest control near you in Shreveport, LA? Find help with termites, mosquitoes, ants, and roaches. Compare free quotes from local pros.",
   },
   "/services/hvac/shreveport": {
-    title: "Heating Contractor in Shreveport, LA | Red River Home Pros",
+    title: "HVAC Repair in Shreveport, LA | Red River Home Pros",
     description:
-      "Find a heating contractor in Shreveport, LA for furnace installation, heater repairs, and air conditioning. Compare free quotes from local pros.",
+      "HVAC repair in Shreveport, LA for furnaces, heat pumps, and air conditioning. Compare quotes from local pros for heating and cooling problems.",
   },
   "/services/fencing-concrete/shreveport": {
-    title: "Fencing Companies in Shreveport, LA | Red River Home Pros",
+    title: "Fencing Company in Shreveport, LA | Fences & Concrete",
     description:
-      "Find fencing companies in Shreveport, LA for privacy fences, fence installation, driveways, patios, and concrete work. Compare free quotes from local pros.",
+      "Looking for a fencing company in Shreveport, LA? Compare local quotes for privacy fences, fence repair, gates, driveways, and concrete patios.",
   },
   "/services/roofing/shreveport": {
     title: "Roof Repair in Shreveport, LA | Red River Home Pros",
@@ -88,9 +88,9 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Find air conditioning help in Keithville, LA for replacement systems, cooling problems, and home heating needs. Compare free quotes from local pros.",
   },
   "/services/hvac/bossier-city": {
-    title: "Air Conditioning Service in Bossier City, LA",
+    title: "HVAC Repair in Bossier City, LA | AC & Heat Pumps",
     description:
-      "Need air conditioning service in Bossier City, LA? Find pros for AC repairs, HVAC maintenance, and heat pumps. Compare free quotes from local pros.",
+      "HVAC repair in Bossier City, LA for air conditioning, heat pumps, and furnaces. Describe the problem and compare quotes from local pros.",
   },
   "/services/tree-removal/shreveport": {
     title: "Tree Removal Services in Shreveport, LA",
@@ -98,9 +98,9 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Find tree removal services in Shreveport, LA for hazardous trees, tree trimming, stump work, and storm cleanup. Compare free quotes from local pros.",
   },
   "/services/plumbing/bossier-city": {
-    title: "Plumbers in Bossier City, LA | Red River Home Pros",
+    title: "Water Heater Installation & Plumbers, Bossier City, LA",
     description:
-      "Find plumbers in Bossier City, LA for leaks, drain problems, frozen pipes, and water heater installation or repair. Compare free quotes from local pros.",
+      "Water heater installation and plumbing repair in Bossier City, LA. Compare quotes for tank and tankless water heaters, leaks, and drain problems.",
   },
   "/guides/pest-termite-nwla": {
     title: "Shreveport Termite Control Guide | Red River Home Pros",
@@ -113,9 +113,9 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Learn when storm tree removal is needed in Shreveport, LA, covering hazardous trees, debris, and stumps. Request and compare free quotes from local pros.",
   },
   "/services/construction-remodeling/shreveport": {
-    title: "Residential Construction in Shreveport, LA",
+    title: "Residential General Contractors in Shreveport, LA",
     description:
-      "Find residential construction help in Shreveport, LA for additions, home remodeling, kitchens, and baths. Request and compare free quotes from local pros.",
+      "Compare residential general contractors in Shreveport, LA for renovations, home additions, kitchens, and bathrooms. Request quotes from local pros.",
   },
   "/services/electrical": {
     title: "Electricians in Northwest Louisiana | Red River Home Pros",
@@ -138,14 +138,14 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Find termite control in Bossier City, LA for inspections, termite treatment, and pests like mosquitoes and ants. Compare free quotes from local pros.",
   },
   "/services/tree-removal/benton": {
-    title: "Benton Tree Service, LA | Red River Home Pros",
+    title: "Benton Tree Service, LA | Removal & Trimming Quotes",
     description:
-      "Looking for a Benton tree service? Find help in Benton, LA with tree removal, trimming, stump work, and storm cleanup. Compare free quotes from local pros.",
+      "Benton tree service for tree removal, trimming, stump grinding, and storm cleanup. Compare quotes from local tree pros in Benton and Bossier Parish.",
   },
   "/services/water-damage-restoration/bossier-city": {
     title: "Water Damage Restoration in Bossier City, LA",
     description:
-      "Need water damage restoration in Bossier City, LA? Find pros for water extraction, cleanup, and mold remediation. Compare free quotes from local pros.",
+      "Water damage restoration in Bossier City, LA after leaks, floods, or storms. Find pros for extraction, drying, and mold cleanup and compare quotes.",
   },
   "/services/tree-removal/bossier-city": {
     title: "Tree Service in Bossier City, LA | Red River Home Pros",
@@ -153,9 +153,9 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
       "Find a tree service in Bossier City, LA for tree removal, trimming, stump grinding, and cleanup after storms. Compare free quotes from local pros.",
   },
   "/services/water-damage-restoration/shreveport": {
-    title: "Storm Damage Restoration in Shreveport, LA",
+    title: "Storm & Water Damage Restoration in Shreveport, LA",
     description:
-      "Need storm damage restoration in Shreveport, LA? Find pros for water extraction, flood cleanup, and mold remediation. Compare free quotes from local pros.",
+      "Storm damage restoration in Shreveport, LA after wind, roof leaks, or flooding. Compare quotes for water extraction, drying, and cleanup.",
   },
   "/services/pest-control/stonewall": {
     title: "Termite Control in Stonewall, LA | Red River Home Pros",
@@ -235,7 +235,7 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
   "/services/water-damage-restoration/keithville": {
     title: "Mold Removal in Keithville, LA | Red River Home Pros",
     description:
-      "Find mold removal help in Keithville, LA, along with water extraction, drying, and cleanup after leaks or storms. Compare free quotes from local pros.",
+      "Mold removal in Keithville, LA for homes with leaks, damp crawl spaces, or musty areas. Compare quotes for mold cleanup and moisture control.",
   },
   "/guides/fencing-concrete-clay": {
     title: "Clay Fencing & Concrete Guide: Shreveport, LA",
@@ -280,7 +280,7 @@ const PAGE_OVERRIDES: Record<string, SeoCopy> = {
   "/services/water-damage-restoration/stonewall": {
     title: "Mold Removal in Stonewall, LA | Red River Home Pros",
     description:
-      "Find mold removal help in Stonewall, LA, along with water extraction, drying, and cleanup after leaks or storms. Compare free quotes from local pros.",
+      "Mold removal in Stonewall, LA after leaks, frozen pipes, or damp conditions. Compare quotes for cleanup, drying, and preventing recurring moisture.",
   },
 };
 

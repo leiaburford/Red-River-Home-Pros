@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
+import { HOME_CITY_ANCHORS } from "@/content/ranking-push";
 import { CITIES, GUIDES, TRADES } from "@/lib/catalog";
 import { homepageJsonLd } from "@/lib/homepage-jsonld";
 import { homepageSeo, pageMetadata } from "@/lib/seo-metadata";
@@ -63,7 +64,7 @@ export default async function HomePage() {
               <div className="mt-3 flex flex-wrap gap-2 text-sm">
                 {TRADES.map((trade) => (
                   <Link key={trade.slug} href={`/services/${trade.slug}/${city.slug}`}>
-                    {trade.short}
+                    {HOME_CITY_ANCHORS[`${trade.slug}/${city.slug}`] ?? trade.short}
                   </Link>
                 ))}
               </div>

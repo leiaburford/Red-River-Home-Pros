@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { allLocalPages, getLocalPage } from "../src/content/local";
+import { HOME_CITY_ANCHORS, RANKING_LINKS, RANKING_PAGES } from "../src/content/ranking-push";
 import { CITIES, TRADES } from "../src/lib/catalog";
 import { homepageJsonLd } from "../src/lib/homepage-jsonld";
 import { allIndexedSeoPages } from "../src/lib/seo-metadata";
@@ -252,8 +253,30 @@ describe("SEO titles, descriptions, and uniqueness", () => {
         "Looking for pest control near you in Shreveport, LA? Find help with termites, mosquitoes, ants, and roaches. Compare free quotes from local pros.",
     });
     expect(pages["/services/hvac/bossier-city"]?.title).toBe(
-      "Air Conditioning Service in Bossier City, LA",
+      "HVAC Repair in Bossier City, LA | AC & Heat Pumps",
     );
+    expect(pages["/services/hvac/shreveport"]?.title).toBe(
+      "HVAC Repair in Shreveport, LA | Red River Home Pros",
+    );
+  });
+});
+
+describe("ranking push content", () => {
+  it("adds the specified H1, section, FAQ, and internal links without personal details", () => {
+    expect(Object.keys(RANKING_PAGES)).toHaveLength(10);
+    expect(RANKING_PAGES["/services/hvac/shreveport"]?.h1).toBe(
+      "HVAC Repair, Heating & Cooling in Shreveport, LA",
+    );
+    expect(RANKING_PAGES["/services/tree-removal/benton"]?.faq.question).toBe(
+      "Does Benton tree removal include the stump?",
+    );
+    expect(HOME_CITY_ANCHORS["hvac/shreveport"]).toBe("HVAC repair in Shreveport");
+    expect(RANKING_LINKS["/guides/hvac-humidity-season"]?.map((link) => link.anchor)).toEqual([
+      "Shreveport HVAC repair and replacement quotes",
+      "Bossier City AC and heat pump repair",
+    ]);
+    const serialized = JSON.stringify({ RANKING_PAGES, RANKING_LINKS, HOME_CITY_ANCHORS });
+    expect(serialized).not.toMatch(/Leia|Burford|Keller Williams|telephone|streetAddress/i);
   });
 });
 
